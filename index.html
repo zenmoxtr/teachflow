@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#4f46e5">
+  <title>TeachFlow – Teacher Task Automation</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav id="nav" aria-label="Main">
+    <strong class="brand"><img src="icon.svg" alt="" width="28" height="28"> TeachFlow</strong>
+    <a href="#home">🏠 Dashboard</a>
+    <a href="#tasks">✅ Tasks</a>
+    <a href="#settings">⚙️ Settings</a>
+  </nav>
+  <main id="view"></main>
+
+  <dialog id="editor">
+    <form id="form">
+      <h2 id="formTitle">Task</h2>
+      <label>Title <input name="title" required maxlength="120"></label>
+      <label>Notes <textarea name="notes" maxlength="1000" rows="3"></textarea></label>
+      <label>Deadline <input name="due" type="date"></label>
+      <label>Priority
+        <select name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select>
+      </label>
+      <label>Category
+        <select name="category"><option>Lesson planning</option><option>Grading</option><option>Admin</option><option>Meetings</option><option>Personal</option></select>
+      </label>
+      <div class="row">
+        <button class="primary">Save</button>
+        <button type="button" id="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <noscript>Please enable JavaScript to use TeachFlow.</noscript>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
